@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KaKoSta</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: auto;
+        padding: 0 6%;
+        max-width: 1340px;
+        background: #fffbf3;
+        color: #073f40;
+        font: 17px/1.6 system-ui,sans-serif;
+      }
+      header, footer, .brand, nav, .action {
+        display: flex;
+        align-items: center;
+      }
+      header, footer {
+        justify-content: space-between;
+        padding: 24px 0;
+      }
+      header {
+        border-bottom: 1px solid #164d452f;
+      }
+      .brand {
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -1.3px;
+        gap: 9px;
+      }
+      nav {
+        gap: 9px;
+        font-size: 14px;
+      }
+      button, a {
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      button {
+        border: none;
+        background: none;
+        padding: 6px;
+        font-weight: 600;
+      }
+      button[aria-pressed=true] {
+        text-decoration: underline 3px #e78347;
+        text-underline-offset: 6px;
+      }
+      .hero, .below {
+        display: grid;
+        align-items: center;
+        grid-template-columns: 1.04fr 1fr;
+        gap: 6%;
+        padding: 5% 0;
+      }
+      .hero img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 48% 48% 6% 6% / 39% 39% 6% 6%;
+      }
+      h1, h2 {
+        font-family: Georgia,serif;
+        font-weight: normal;
+        margin: 0;
+        line-height: 1.04;
+        letter-spacing: -.05em;
+      }
+      h1 {
+        font-size: clamp(36px,5vw,68px);
+      }
+      h1 em {
+        color: #227268;
+      }
+      h2 {
+        font-size: 36px;
+      }
+      p {
+        color: #385757;
+        max-width: 45ch;
+        margin: 18px 0;
+      }
+      .lead {
+        font-size: clamp(17px,1.48vw,21px);
+        margin: 26px 0 32px;
+      }
+      .action {
+        gap: 16px;
+        background: #074c4b;
+        color: white;
+        width: fit-content;
+        padding: 13px 22px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .action:hover {
+        background: #20685e;
+      }
+      .below {
+        border-block: 1px solid #164d452f;
+        align-items: start;
+        padding: 4% 0;
+        gap: 8%;
+      }
+      small {
+        font-size: 14px;
+        color: #425f5a;
+      }
+      footer {
+        font-size: 14px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 650;
+        color: #106256;
+      }
+      a:focus-visible, summary:focus-visible, button:focus-visible {
+        outline: 3px solid #e78347;
+        outline-offset: 4px;
+      }
+      @media (max-width:730px) {
+        .hero, .below {
+          grid-template-columns: 1fr;
+          gap: 34px;
+          padding: 36px 0;
+        }
+        .hero img {
+          max-width: 440px;
+          margin: auto;
+        }
+        h1 {
+          font-size: clamp(32px,9vw,67px);
+        }
+        header {
+          padding: 16px 0;
+        }
+        .lead {
+          margin: 18px 0 22px;
+        }
+        body {
+          font-size: 16px;
+        }
+      }
+      ul {
+        padding-left: 1.2em;
+        line-height: 1.9;
+      }
+      li::marker {
+        color: #d47238;
+      }
+      .lead {
+        font-weight: 650;
+        color: #074c4b;
+        margin: 20px 0;
+      }
+      .motto {
+        font: italic 22px Georgia,serif;
+        color: #227268;
+      }
+      summary.action {
+        color: white;
+        margin: 20px 0 8px;
+        max-width: 100%;
+      }
+      footer {
+        flex-wrap: wrap;
+        gap: 14px 22px;
+      }
+      footer span {
+        margin-right: auto;
+      }
+      footer a {
+        text-underline-offset: 4px;
+      }
+      details {
+        border-bottom: 1px solid #164d452f;
+        padding: 14px 0;
+      }
+      details p {
+        max-width: 70ch;
+        font-size: 16px;
+      }
+      summary {
+        width: fit-content;
+      }
+      address {
+        font-style: normal;
+        margin-top: 1em;
+      }
+      #kontakt {
+        scroll-margin: 20px;
+      }
+      @media (max-width:730px) {
+        header {
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        .brand {
+          font-size: 21px;
+          gap: 4px;
+        }
+        .brand img {
+          height: auto;
+          width: 30px;
+        }
+        nav {
+          gap: 4px;
+        }
+        footer span {
+          width: 100%;
+        }
+      }
+      button:disabled {
+        opacity: .62;
+        cursor: not-allowed;
+      }
+      form {
+        min-width: 0;
+      }
+      #protection {
+        margin: 0 0 16px;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+      input, select, textarea {
+        display: block;
+        width: 100%;
+        margin-top: 5px;
+        border: 1px solid #90aaa3;
+        border-radius: 10px;
+        padding: 10px 12px;
+        color: inherit;
+        background: #fffef9;
+        font: 400 16px/1.5 system-ui,sans-serif;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 110px;
+      }
+      input:focus-visible, select:focus-visible, textarea:focus-visible {
+        outline: 2px solid #227268;
+        outline-offset: 2px;
+      }
+      form small:not([hidden]) {
+        display: block;
+        margin-top: 12px;
+      }
+      form .action {
+        max-width: 100%;
+        gap: 8px;
+      }
+      #kontakt a {
+        text-underline-offset: 4px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="brand">
+        <img src="favicon.svg" width="43" height="43" alt="">
+        KaKoSta
+      </div>
+      <nav aria-label="Language">
+        <a href="#kontakt" data-en="Contact">Kontakt</a>
+        <button onclick="show('de')" aria-pressed="true">DE</button>
+        /
+        <button onclick="show('en')" aria-pressed="false">EN</button>
+      </nav>
+    </header>
+
+    <main>
+
+      <section class="hero">
+        <div>
+          <h1>Einfache Software<br><em>für den Alltag.</em></h1>
+          <p class="lead" data-en="Free. Open source. Ad-free.">Kostenlos. Open Source. Werbefrei.</p>
+          <p data-en="I enjoy building software that makes everyday life a little easier.">Ich entwickle gern Software, die den Alltag ein bisschen leichter macht.</p>
+          <p data-en="An app should do its job well, respect your privacy and ask for as few permissions as possible.">Eine App soll ihre Aufgabe gut erledigen, deine Privatsphäre respektieren und mit möglichst wenigen Berechtigungen auskommen.</p>
+          <p class="motto" data-en="As simple as possible.">So einfach wie möglich.</p>
+        </div>
+        <img src="schwalbe.jpg" width="1254" height="1254" alt="Papierschwalbe über dem Flusstal" data-alt="Paper swallow above a river valley">
+      </section>
+
+      <section class="below" id="kontakt">
+        <article>
+          <h2 data-en="Contact">Kontakt</h2>
+          <p data-en="Got an idea for a small app that could make everyday life easier? Send it my way and let’s see what’s possible.">Du hast eine Idee für eine kleine App, die uns den Alltag erleichtert? Schreib mir, dann schauen wir, ob sich das umsetzen lässt.</p>
+          <p data-en="Found a bug? Please include the app name, version and a short description of what happened.">Fehler gefunden? Schreib mir kurz, in welcher App und Version er auftritt und was genau passiert ist.</p>
+          <a href="mailto:kakosta@mail.de">kakosta@mail.de</a>
+        </article>
+        <form id="feedback" method="post" action="https://api.formdall.de/api/v1/f/2LEIP5YBFpKb7C4uBdaXLLbDBrKUZxXUJoTuGb9A">
+          <label>
+            <span data-en="Topic">Thema</span>
+            <select id="topic" name="topic">
+              <option data-en="App idea">App-Idee</option>
+              <option data-en="Bug report">Fehlermeldung</option>
+              <option data-en="Other">Sonstiges</option>
+            </select>
+          </label>
+          <label>
+            <span data-en="Message">Nachricht</span>
+            <textarea name="message" required rows="5" id="message" maxlength="3000"></textarea>
+          </label>
+          <label>
+            <span data-en="Email address (only if you’d like a reply)">E-Mail-Adresse (nur für eine Antwort)</span>
+            <input type="email" name="email" maxlength="254" autocomplete="email">
+          </label>
+          <div id="protection">
+            <input type="text" name="_url" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px" aria-hidden="true">
+            <altcha-widget challenge="https://api.formdall.de/api/v1/altcha/challenge" name="altcha"></altcha-widget>
+          </div>
+          <button class="action" type="submit" disabled data-en="Send message">Nachricht senden</button>
+          <div role="status" aria-live="polite">
+            <small id="verify" hidden data-en="Please complete the spam check. If it fails to load, email me at kakosta@mail.de.">Bitte schließe die Spamprüfung ab. Falls sie nicht lädt, erreichst du mich unter kakosta@mail.de.</small>
+            <small id="pending" hidden data-en="Sending…">Nachricht wird gesendet …</small>
+            <small id="done" hidden data-en="Thanks for your message!">Danke für deine Nachricht!</small>
+            <small id="failed" hidden><span data-en="Delivery could not be confirmed. Your text is still here. You can also email me at">Der Versand wurde nicht bestätigt. Dein Text ist noch da. Du erreichst mich auch unter</span> <a href="mailto:kakosta@mail.de">kakosta@mail.de</a>.</small>
+          </div>
+          <small><a href="#datenschutz" data-en="How your data is handled (German)">Datenschutz bei Kontaktanfragen</a></small>
+        </form>
+      </section>
+      <div lang="de">
+
+        <details id="impressum">
+          <summary data-en="Legal notice (German)">Impressum</summary>
+          <address>
+            KaKoSta<br>
+            Kai Stammer<br>
+            Im Mühleköpfle 12<br>
+            79395 Neuenburg am Rhein<br>
+            Deutschland<br>
+            <a href="mailto:kakosta@mail.de">kakosta@mail.de</a><br>
+            <a href="#kontakt" id="formLink">Kontaktformular</a>
+          </address>
+        </details>
+
+        <details id="datenschutz">
+          <summary data-en="Privacy notice (German)">Datenschutz</summary>
+          <p><strong>Verantwortlich</strong> ist die im Impressum genannte Person. Kontakt über <a href="mailto:kakosta@mail.de">kakosta@mail.de</a>.</p>
+          <p><strong>Besuch der Website.</strong> Die Seite verwendet keine eigenen Cookies, Analysewerkzeuge oder extern geladenen Schriftarten. Bei einem Aufruf über GitHub Pages protokolliert GitHub deine IP-Adresse aus Sicherheitsgründen. Mein berechtigtes Interesse liegt in der sicheren Bereitstellung der Website (Art. 6 Abs. 1 lit. f DSGVO). Mehr dazu in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub ↗</a>.</p>
+          <p><strong>Kontakt.</strong> Ich verarbeite deine Nachricht und, falls angegeben, deine E-Mail-Adresse, um deine Anfrage zu bearbeiten. Für den E-Mail-Verkehr nutze ich mail.de. Nach Abschluss der Anfrage lösche ich die Korrespondenz, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+          <p><strong>Kontaktformular.</strong> Für den Versand nutze ich <a href="https://formdall.de/datenschutz/" target="_blank" rel="noopener noreferrer">Formdall ↗</a>. Der Dienst verarbeitet das Thema, deine Nachricht und, falls angegeben, deine E-Mail-Adresse. Zum Schutz vor Spam verarbeitet Formdall auch deine IP-Adresse. Zur Spamprüfung lädt dein Browser ALTCHA von Formdall. Formdall speichert Einsendungen verschlüsselt in Deutschland für 7 Tage. Kopien können danach noch bis zu 35 Tage in verschlüsselten Sicherungen verbleiben.</p>
+          <p>Rechtsgrundlage ist mein berechtigtes Interesse, Anfragen zu beantworten und Spam abzuwehren (Art. 6 Abs. 1 lit. f DSGVO). Für Anfragen zur Anbahnung eines Vertrags mit dir gilt Art. 6 Abs. 1 lit. b DSGVO.</p>
+          <p><strong>Deine Rechte.</strong> Du kannst unter den gesetzlichen Voraussetzungen Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen. Bei einer Verarbeitung aufgrund berechtigter Interessen kannst du aus Gründen deiner besonderen Situation widersprechen. Du kannst dich außerdem bei einer Datenschutzaufsichtsbehörde beschweren.</p>
+        </details>
+      </div>
+    </main>
+
+    <footer>
+      <span>© KaKoSta</span>
+      <a href="https://github.com/KaKoSta" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </footer>
+    <script>
+      const form = document.getElementById('feedback');
+      const field = document.getElementById('message');
+      const sendButton = form.querySelector('button[type="submit"]');
+      const captcha = form.querySelector('altcha-widget');
+      const ready = /^https:\/\/api\.formdall\.de\/api\/v1\/f\/[A-Za-z0-9_-]+$/.test(form.action)
+        && !!document.querySelector('#protection input[name]');
+      sendButton.disabled = !ready;
+      function statusMessage(id) {
+        for (const key of ['pending', 'done', 'failed', 'verify']) {
+          document.getElementById(key).hidden = key !== id;
+        }
+      }
+      form.addEventListener('input', () => {
+        if (!sendButton.disabled) statusMessage('');
+      });
+      document.querySelector('a[href="#datenschutz"]').addEventListener('click', () => {
+        document.getElementById('datenschutz').open = true;
+      });
+      field.addEventListener('input', () => field.setCustomValidity(''));
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (!ready || sendButton.disabled) return;
+        if (!field.value.trim()) {
+          field.setCustomValidity(document.documentElement.lang === 'de' ? 'Bitte gib eine Nachricht ein.' : 'Please enter a message.');
+          field.reportValidity();
+          return;
+        }
+        sendButton.disabled = true;
+        statusMessage('pending');
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 20000);
+        const fields = [field, form.elements.email, form.elements.topic];
+        try {
+          const body = new FormData(form);
+          if (!body.get('altcha')) {
+            statusMessage('verify');
+            return;
+          }
+          if (!form.elements.email.value.trim()) body.delete('email');
+          fields.forEach(el => el.disabled = true);
+          const response = await fetch(form.action, {
+            method: 'POST', headers: {Accept: 'application/json'}, body,
+            credentials: 'omit', signal: controller.signal
+          });
+          if (!response.ok || (await response.json()).success !== true) {
+            throw new Error('Unconfirmed submission');
+          }
+          form.reset();
+          captcha.reset?.();
+          statusMessage('done');
+        } catch {
+          statusMessage('failed');
+          captcha.reset?.();
+        } finally {
+          clearTimeout(timer);
+          fields.forEach(el => el.disabled = false);
+          sendButton.disabled = false;
+        }
+      });
+      const title=document.querySelector('h1'),img=document.querySelector('.hero img'),alt=img.alt;
+      document.querySelectorAll('[data-en]').forEach(e=>e.dataset.de=e.textContent);
+      function show(lang){
+        field.setCustomValidity("");
+
+        document.documentElement.lang=lang;
+        title.innerHTML=lang==='de'?'Einfache Software<br><em>für den Alltag.</em>':'Simple software<br><em>for everyday life.</em>';
+        img.alt=lang==='de'?alt:img.dataset.alt;
+        document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[lang]);
+        document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent.toLowerCase()===lang)));
+      }
+      show(navigator.language.toLowerCase().startsWith('de')?'de':'en');
+    </script>
+    <script async defer src="https://api.formdall.de/api/v1/altcha/widget.js" type="module"></script>
+  </body>
+</html>
